@@ -311,7 +311,7 @@ footer a { color: var(--accent-text); }
 .btn-ic:hover { border-color: var(--accent); }
 .btn-ic svg { width: 18px; height: 18px; flex: 0 0 auto; }
 .btn-ic[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.sky { display: block; width: calc(100% + 40px); height: 96px; margin: 14px -20px -18px; }
+.sky { display: block; width: calc(100% + 40px); height: 144px; margin: 8px -20px -18px; }
 .sky-far { fill: var(--sky-bg); opacity: .55; }
 .sky-bg { fill: var(--sky-bg); }
 .sky-near { fill: var(--sky-mid); }
@@ -485,8 +485,8 @@ footer a { color: var(--accent-text); }
 .hero .sky-far { fill: #fff; opacity: .1; }
 .hero .sky-bg { fill: #fff; opacity: .17; }
 .hero .sky-near { fill: #0b1c2a; opacity: .22; }
-.hero .sky-lm { fill: #fff; opacity: .55; }
-.hero .sky-ln { stroke: #fff; opacity: .6; }
+.hero .sky-lm { fill: #fff; opacity: .9; }
+.hero .sky-ln { stroke: #fff; opacity: .8; }
 .hero .sky-water { stroke: #fff; opacity: .5; }
 
 /* alerts: two lines, the rest folded away */
@@ -1176,6 +1176,7 @@ footer a { color: var(--accent-text); }
     keralatemple: (F, E, L) => palm(F, -100, 52) + palm(F, 90, 60) + palm(F, 100, 40) + F(P.r(-20, -2, 40, 2)) + F(P.r(-28, -4, 56, 2)) + [-30, 30].map((x) => lamp(F, x)).join(""),
     jagannath: (F, E, L) => flag(F, -39, -70, 14) + flag(F, 62, -62, 22) + tree(F, -98, 10) + tree(F, 100, 10),
     dwarka: (F, E, L) => F("M-96 -2q14 -8 30 0l-5 -5h-20z") + F(P.r(-83, -26, 1.3, 20)) + F(P.tri(-81.7, -26, -72, -22, -81.7, -17)) + tree(F, -52, 10) + tree(F, 52, 10) + flag(F, -22, -36, 20) + flag(F, 20, -36, 20),
+    gopuram: (F, E, L) => palm(F, -96, 46) + palm(F, 96, 54) + lamp(F, -70) + lamp(F, 68) + F(P.r(-66, -12, 6, 6)) + F(P.r(-76, -3, 152, 3)) + [-16, 16].map((x) => F(P.r(x - 1, -104, 1.4, 10)) + F(P.tri(x + 0.4, -104, x + 7, -102, x + 0.4, -99))).join(""),
     grandtemple: (F, E, L) => [-52, -26, 26, 52].map((x) => F(P.r(x - 8, -3, 16, 3))).join("") + tree(F, -100, 10) + tree(F, 100, 10) + lamp(F, -90) + lamp(F, 88) + F(P.circ(0, -16, 0.1))
   };
   for (const k in DECOR) { const base = LM[k]; LM[k] = (F, E, L) => base(F, E, L) + DECOR[k](F, E, L); }
@@ -1313,7 +1314,7 @@ footer a { color: var(--accent-text); }
     const E = (d) => `<path ${c.lm} fill-rule="evenodd" d="${d}"/>`;
     const L = (d, w) => `<path ${c.ln}${w ? ` style="stroke-width:${w}"` : ""} d="${d}"/>`;
     const seed = Math.round(place.lat * 100) * 1000 + Math.round(place.lon * 100);
-    return `${skyBg(seed, c, night)}<g transform="translate(400 112)" ${c.g || ""}>${LM[landmarkFor(place)](F, E, L)}</g>`;
+    return `${skyBg(seed, c, night)}<g transform="translate(400 112) scale(1.25)" ${c.g || ""}>${LM[landmarkFor(place)](F, E, L)}</g>`;
   }
   const SKY_PAGE = { far: 'class="sky-far"', near: 'class="sky-near"', bg: 'class="sky-bg"', lm: 'class="sky-lm"', ln: 'class="sky-ln"', g: "" };
   const SKY_CARD = { far: 'fill="#fff" fill-opacity="0.07"', near: 'fill="#fff" fill-opacity="0.2"', bg: 'fill="#fff" fill-opacity="0.13"', lm: 'fill="#fff"', ln: 'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"', g: 'opacity="0.26"' };
@@ -1649,7 +1650,7 @@ footer a { color: var(--accent-text); }
           <button type="button" class="btn-ic" data-act="share">${ICON_SHARE}<span>${esc(t("shareBtn"))}</span></button>
           ${speakOk ? `<button type="button" class="btn-ic" id="speak-btn" data-act="speak" aria-pressed="${state.speaking}">${ICON_SPEAK}<span>${esc(state.speaking ? t("speakStop") : t("speakBtn"))}</span></button>` : ""}
         </div>
-        <svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${skyInner(state.place, SKY_PAGE, !!(state.w && state.w.current && state.w.current.is_day === 0))}</svg>
+        <svg class="sky" viewBox="0 -52 800 172" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${skyInner(state.place, SKY_PAGE, !!(state.w && state.w.current && state.w.current.is_day === 0))}</svg>
       </section>`;
 
     const uv = d.uv_index_max[0] ?? 0;
@@ -2234,7 +2235,7 @@ footer a { color: var(--accent-text); }
       x.font = `500 34px ${FONT_STACK}`; dl.forEach((l) => { x.fillText(l, 106, yy); yy += 44; });
     }
 
-    const sky = await loadSvgImage(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 120" width="1600" height="240">${skyInner(state.place, SKY_CARD, !!(state.w && state.w.current && state.w.current.is_day === 0))}</svg>`);
+    const sky = await loadSvgImage(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -52 800 172" width="1600" height="344">${skyInner(state.place, SKY_CARD, !!(state.w && state.w.current && state.w.current.is_day === 0))}</svg>`);
     x.drawImage(sky, 0, H - 270, W, 162);
     x.fillStyle = "rgba(255,255,255,.14)"; x.fillRect(0, H - 108, W, 108);
     x.fillStyle = "#fff";
