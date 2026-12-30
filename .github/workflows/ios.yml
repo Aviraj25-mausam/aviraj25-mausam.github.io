@@ -1,0 +1,40 @@
+name: Build iOS app
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Copy the web app into the iOS project
+        run: |
+          mkdir -p ios/www
+          cp index.html manifest.webmanifest sw.js privacy.html ios/www/
+          cp -r icons ios/www/icons
+
+      - name: Create the Xcode project
+        working-directory: ios
+        run: |
+          npm install
+          npx cap add ios
+          npx cap sync ios
+
+      # Unsigned build for the iOS Simulator: proves the project compiles.
+      - name: Build (simulator, unsigned)
+        working-directory: ios/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mausam-ios-simulator
+          path: ios/ios/App/build/Build/Products/Release-iphonesimulator/App.app

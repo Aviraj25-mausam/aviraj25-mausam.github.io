@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.aviraj25mausam",
+  "appName": "Mausam",
+  "webDir": "www",
+  "ios": { "contentInset": "always" }
+}

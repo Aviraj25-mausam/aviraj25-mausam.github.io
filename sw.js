@@ -2,7 +2,7 @@
    1. Lets phones show notifications and brings the app back when one is tapped.
    2. Keeps a copy of the app files so Mausam opens with no internet.
    Weather data is not cached here; the app saves its own last forecast on the device. */
-const CACHE = "mausam-v11";
+const CACHE = "mausam-v12";
 const SHELL = ["./", "index.html", "privacy.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-48.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
