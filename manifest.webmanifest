@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Mausam – India Weather",
   "short_name": "Mausam",
-  "description": "Weather, air quality and severe weather alerts for cities and towns across India, in English and Hindi.",
+  "description": "Weather, air quality and severe weather alerts for cities and towns across India, in 10 Indian languages.",
   "lang": "en-IN",
   "dir": "ltr",
   "start_url": "./",
