@@ -802,18 +802,35 @@ footer a { color: var(--accent-text); }
     F(P.r(cx - 1.5, -h * 0.3, 3, h * 0.3));
   const WAVE = (x, n) => `M${x} -3q5 -4 10 0` + "t10 0".repeat(n - 1);
 
-  /* A curved temple tower: centre cx, ground y0 (negative is up), height h, half-width w, with rows of niches. */
+  /* A curved temple tower: centre cx, ground y0 (negative is up), height h, half-width w. Ribs, niches, side spirelets, ridged crown, pot and flag. */
+  const hwAt = (w, f) => w * Math.pow(1 - f, 0.65);
   const SPIRE = (F, E, cx, y0, h, w) => {
     const b = y0 - 4;
-    let holes = "";
-    for (let k = 0; k < 8; k++) {
-      const f = (k + 1) / 9, y = b - h * f * 0.88, hw = w * Math.pow(1 - f, 0.65);
-      if (hw < 6) break;
-      holes += P.r(cx - hw * 0.5, y, 1.8, 3.6) + P.r(cx + hw * 0.5 - 1.8, y, 1.8, 3.6) + P.r(cx - 0.9, y, 1.8, 3.6);
+    let holes = "", side = "";
+    for (let k = 0; k < 11; k++) {
+      const f = (k + 1) / 12, y = b - h * f * 0.88, hw = hwAt(w, f);
+      if (hw < 5) break;
+      holes += P.r(cx - hw * 0.5, y, 1.7, 3.4) + P.r(cx + hw * 0.5 - 1.7, y, 1.7, 3.4) + P.r(cx - 0.85, y, 1.7, 3.4);
+      if (hw > 9) holes += P.r(cx - hw * 0.25 - 0.4, y + 0.8, 0.8, 2.2) + P.r(cx + hw * 0.25 - 0.4, y + 0.8, 0.8, 2.2);
     }
+    [0.2, 0.42, 0.62].forEach((f, i) => {
+      const y = b - h * f * 0.88, hw = hwAt(w, f), sh = h * (0.22 - i * 0.04), sw = Math.max(w * (0.2 - i * 0.03), 2.2);
+      [-1, 1].forEach((sd) => {
+        const x = cx + sd * (hw - sw * 0.2);
+        side += F(`M${x - sw} ${y + 3}C${x - sw} ${y - sh * 0.5} ${x - sw * 0.4} ${y - sh * 0.8} ${x} ${y - sh}C${x + sw * 0.4} ${y - sh * 0.8} ${x + sw} ${y - sh * 0.5} ${x + sw} ${y + 3}z`) + F(P.circ(x, y - sh - 1.6, 1.5));
+      });
+    });
     const body = `M${cx - w} ${b + 4}C${cx - w} ${b - h * 0.5} ${cx - w * 0.55} ${b - h * 0.8} ${cx} ${b - h * 0.9}C${cx + w * 0.55} ${b - h * 0.8} ${cx + w} ${b - h * 0.5} ${cx + w} ${b + 4}z`;
-    return E(body + holes) + F(P.r(cx - w * 0.28, b - h * 0.92, w * 0.56, 2.6)) + F(P.circ(cx, b - h * 0.98 - 2, w * 0.24)) + F(P.r(cx - 0.7, b - h * 0.98 - w * 0.5 - 8, 1.4, w * 0.3 + 6));
+    const ty = b - h * 0.9, r = w * 0.26;
+    return side + E(body + holes) +
+      E(P.r(cx - r * 1.3, ty - 2.4, r * 2.6, 2.4) + P.r(cx - r * 0.9, ty - 1.6, 0.8, 0.8)) +
+      E(P.circ(cx, ty - 2.4 - r * 0.6, r) + P.r(cx - r * 0.5, ty - 2.4 - r * 0.8, 0.8, 1.2) + P.r(cx + r * 0.5 - 0.8, ty - 2.4 - r * 0.8, 0.8, 1.2)) +
+      F(P.r(cx - r * 0.6, ty - 2.4 - r * 1.7, r * 1.2, 1.6)) + F(P.circ(cx, ty - 2.4 - r * 1.7 - 2.2, 2.2)) +
+      F(P.r(cx - 0.6, ty - 2.4 - r * 1.7 - 12, 1.2, 8)) + F(P.tri(cx + 0.6, ty - 2.4 - r * 1.7 - 12, cx + 6.5, ty - 2.4 - r * 1.7 - 9.5, cx + 0.6, ty - 2.4 - r * 1.7 - 7));
   };
+  const flag = (F, x, y, len) => F(P.r(x, y, 1.3, len)) + F(P.tri(x + 1.3, y, x + 9, y + 2.6, x + 1.3, y + 5.2));
+  const palm = (F, cx, h) => F(P.r(cx - 1, -h, 2, h)) + [-1, 1].map((d) => F(`M${cx} ${-h}q${d * 9} -9 ${d * 17} 3q${-d * 9} -4 ${-d * 17} -3z`) + F(`M${cx} ${-h}q${d * 5} -12 ${d * 10} -2q${-d * 5} -5 ${-d * 10} 2z`)).join("") + F(P.circ(cx, -h + 2, 1.8));
+  const lamp = (F, x) => F(P.r(x, -22, 1.4, 22)) + F(P.r(x - 2, -26, 5.4, 4)) + F(P.tri(x - 2.5, -26, x + 0.7, -30, x + 3.9, -26));
 
   const LM = {
     indiagate: (F, E, L) =>
@@ -1130,6 +1147,38 @@ footer a { color: var(--accent-text); }
       F(P.r(-2, -24, 26, 24)) + F(P.dome(11, -24, 13)) + F(P.r(10, -42, 2, 6)) +
       F(P.r(32, -56, 6, 56)) + F(P.dome(35, -56, 5)) + F(P.r(44, -34, 22, 34)) + F(P.r(70, -22, 24, 22))
   };
+
+  /* extra details added around each drawing: flags, trees, lamps, railings */
+  const DECOR = {
+    fort: (F, E, L) => flag(F, -77, -72, 14) + flag(F, 76, -72, 14) + flag(F, 0, -106, 10) + F(P.r(-16, -3, 32, 3)) + F(P.r(-12, -6, 24, 3)) + tree(F, -100, 9) + tree(F, 100, 9) + F(P.merlons(-100, -86, -6, 3, 2, 3)) +
+      F(P.r(-60, -42, 1.6, 7)) + F(P.r(58, -42, 1.6, 7)),
+    shikhara: (F, E, L) => tree(F, -92, 11) + tree(F, 92, 11) + lamp(F, -64) + F(P.r(-12, 0, 24, 0.1)) + F(P.circ(-52, -22, 2.5)) + F(P.r(-53, -24, 2, 2)),
+    temple2: (F, E, L) => tree(F, -98, 10) + tree(F, 98, 10) + F(P.r(-60, -34, 2, 8)) + F(P.r(58, -34, 2, 8)) + F(P.r(-4, -34, 8, 3)),
+    stupa: (F, E, L) => {
+      let rail = "";
+      for (let x = -56; x <= 52; x += 7) rail += P.r(x, -8, 2, 8);
+      return E(P.r(-58, -9, 116, 9) + rail.replace(/M/g, "M")) + F(P.r(-60, -11, 120, 2.5)) + tree(F, -100, 9) + tree(F, 100, 9) +
+        F(P.r(-28, -36, 3, 3)) + F(P.r(25, -36, 3, 3)) + flag(F, 40, -60, 18);
+    },
+    gumbaz: (F, E, L) => [-30, -12, 12, 30].map((x) => F(P.r(x - 2, -56, 4, 8)) + F(P.dome(x, -56, 4.5)) + F(P.r(x - 0.4, -63, 0.8, 3))).join("") + tree(F, -80, 10) + tree(F, 80, 10) + F(P.r(-60, -2, 120, 2)) + F(P.r(-54, -4, 108, 2)),
+    palace: (F, E, L) => flag(F, -63, -92, 16) + flag(F, 62, -92, 16) + tree(F, -92, 11) + tree(F, 92, 11) + lamp(F, -84) + lamp(F, 82) +
+      [-24, -6, 12].map((x) => F(P.r(x, -26, 12, 2)) + F(P.r(x + 1, -29, 10, 3))).join(""),
+    mosque: (F, E, L) => [-12, 0, 12].map((x) => F(P.r(x - 2, -78, 4, 5)) + F(P.dome(x, -78, 3.5))).join("") + F(P.r(-96, -4, 192, 4)) + tree(F, -100, 8) + tree(F, 98, 8) +
+      F(P.r(-1, -88, 2, 8)) + F(P.circ(0, -90, 2.4)) + [-52, -28, 28, 52].map((x) => F(P.r(x - 1.5, -56, 3, 4)) + F(P.dome(x, -56, 3))).join(""),
+    statue: (F, E, L) => tree(F, -70, 12) + tree(F, 70, 12) + tree(F, -90, 8) + tree(F, 90, 8) + F(P.r(-60, -2, 120, 2)) + F(P.r(-46, -5, 92, 2)),
+    pillar: (F, E, L) => flag(F, 0, -116, 8) + tree(F, -50, 11) + tree(F, 50, 11) + F(P.r(-60, -2, 120, 2)),
+    mahabodhi: (F, E, L) => F(P.r(88, -34, 3, 34)) + F(P.circ(89.5, -44, 13)) + F(P.circ(80, -36, 9)) + F(P.circ(99, -37, 8)) + F(P.r(-100, -56, 1.3, 56)) + L("M-99 -54L-62 -46M-99 -46L-66 -40M-99 -38L-70 -34", 1.6) + lamp(F, 58) + lamp(F, -60),
+    ghat: (F, E, L) => lamp(F, -12) + lamp(F, 22) + flag(F, -20, -90, 12) + tree(F, -98, 7) + F(P.circ(52, -3, 1.6)) + F(P.circ(60, -2, 1.6)) + F(P.circ(-4, -4, 1.4)) + F(P.circ(6, -2, 1.4)),
+    himalaya: (F, E, L) => pine(F, -98, 40) + pine(F, -108, 30) + pine(F, 0, 38) + pine(F, 12, 30) + pine(F, -4, 22) + F(P.r(-24, -18, 8, 18)) + F(P.tri(-26, -18, -20, -26, -14, -18)),
+    vimana: (F, E, L) => tree(F, -100, 10) + tree(F, 100, 10) + [-60, -50, 50, 60].map((x) => lamp(F, x)).join("") + F(P.r(-22, -10, 14, 6)) + F(P.circ(-12, -13, 3.5)) + F(P.tri(-12, -17, -8, -13, -12, -13)) + flag(F, 0, -114, 8),
+    gurdwara: (F, E, L) => tree(F, -96, 10) + F(P.r(-26, -2, 52, 2)) + F(P.r(-30, -5, 60, 3)) + [-8, 8].map((x) => F(P.circ(x, -88, 0.1))).join("") + F(P.r(-22, -48, 2, 10)) + F(P.r(20, -48, 2, 10)),
+    monastery: (F, E, L) => pine(F, 96, 40) + pine(F, 108, 28) + pine(F, -100, 34) + [-26, -16, 16, 26].map((x) => F(P.r(x - 0.5, -92, 1, 8)) + F(P.circ(x, -93, 1.4))).join("") + L("M-44 -40L-20 -34L-8 -40L8 -34L20 -40L44 -34", 1.5),
+    keralatemple: (F, E, L) => palm(F, -100, 52) + palm(F, 90, 60) + palm(F, 100, 40) + F(P.r(-20, -2, 40, 2)) + F(P.r(-28, -4, 56, 2)) + [-30, 30].map((x) => lamp(F, x)).join(""),
+    jagannath: (F, E, L) => flag(F, -39, -70, 14) + flag(F, 62, -62, 22) + tree(F, -98, 10) + tree(F, 100, 10),
+    dwarka: (F, E, L) => F("M-96 -2q14 -8 30 0l-5 -5h-20z") + F(P.r(-83, -26, 1.3, 20)) + F(P.tri(-81.7, -26, -72, -22, -81.7, -17)) + tree(F, -52, 10) + tree(F, 52, 10) + flag(F, -22, -36, 20) + flag(F, 20, -36, 20),
+    grandtemple: (F, E, L) => [-52, -26, 26, 52].map((x) => F(P.r(x - 8, -3, 16, 3))).join("") + tree(F, -100, 10) + tree(F, 100, 10) + lamp(F, -90) + lamp(F, 88) + F(P.circ(0, -16, 0.1))
+  };
+  for (const k in DECOR) { const base = LM[k]; LM[k] = (F, E, L) => base(F, E, L) + DECOR[k](F, E, L); }
 
   /* Cities that have their own landmark. A place gets it if it is within about 25 km. */
   const LM_POINTS = [
