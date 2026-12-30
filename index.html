@@ -485,7 +485,8 @@ footer a { color: var(--accent-text); }
 .hero .sky-far { fill: #fff; opacity: .1; }
 .hero .sky-bg { fill: #fff; opacity: .17; }
 .hero .sky-near { fill: #0b1c2a; opacity: .22; }
-.hero .sky-lm { fill: #fff; opacity: .9; }
+.hero .sky-lm { fill: #fff; }
+.hero .sky-grp { opacity: .9; }
 .hero .sky-ln { stroke: #fff; opacity: .8; }
 .hero .sky-water { stroke: #fff; opacity: .5; }
 
@@ -1038,10 +1039,18 @@ footer a { color: var(--accent-text); }
       [-84, 74].map((x) => F(P.r(x, -76, 10, 76)) + F(P.r(x - 2, -52, 14, 3)) + F(P.r(x - 2, -30, 14, 3)) + F(P.r(x - 1.5, -78, 13, 3)) + F(P.dome(x + 5, -78, 6.5)) + F(P.r(x + 4, -92, 2, 8)) + F(P.circ(x + 5, -66, 2) )).join("") +
       F(P.r(-30, -52, 6, 20)) + F(P.dome(-27, -52, 4)) + F(P.r(24, -52, 6, 20)) + F(P.dome(27, -52, 4)),
 
-    statue: (F, E, L) =>
-      F(P.r(-36, -4, 72, 4)) + F(P.r(-28, -12, 56, 8)) + E(P.r(-20, -26, 40, 14) + P.arch(0, -12, 8, 10)) + F(P.r(-24, -28, 48, 3)) +
-      F(P.r(-11, -64, 9, 36)) + F(P.r(2, -64, 9, 36)) + F(P.r(-14, -68, 28, 6)) + F(P.r(-14, -92, 28, 26)) +
-      F(P.r(-21, -90, 7, 28)) + F(P.r(14, -90, 7, 28)) + F(P.circ(0, -100, 6)) + F(P.r(-8, -94, 16, 2)),
+    statue: (F, E, L) => {
+      /* Statue of Unity: slim standing figure in dhoti and shawl on a tall podium, Narmada and hills */
+      const fig = "M-6 -30L-7.5 -44L-9 -54L-8 -61L-11.5 -68L-12 -76Q-12 -79 -7 -80L-3.5 -81L-3.5 -83L3.5 -83L3.5 -81L7 -80Q12 -79 12 -76L11.5 -68L8 -61L9 -54L7.5 -44L6 -30z";
+      const shawl = "M-12 -76L-14.5 -66L-13.5 -52L-11 -44L-8 -50L-9 -62z";
+      return (
+        F(P.tri(-100, 0, -78, -20, -56, 0)) + F(P.tri(-70, 0, -56, -11, -42, 0)) + F(P.tri(44, 0, 72, -20, 100, 0)) + F(P.tri(56, 0, 44, -9, 32, 0)) +
+        F(P.r(-44, -4, 88, 4)) + F(P.r(-38, -9, 76, 5)) + E(P.r(-30, -26, 60, 17) + P.arch(-21, -9, 6, 12) + P.arch(-7, -9, 6, 12) + P.arch(7, -9, 6, 12) + P.arch(21, -9, 6, 12)) +
+        F(P.r(-34, -29, 68, 3)) + F(P.r(-14, -33, 28, 4)) +
+        E(fig + P.r(-0.5, -60, 1, 24)) + F(shawl) + F(P.circ(0, -88.5, 5.2)) + F(P.r(-5.5, -92, 11, 1.6)) +
+        F("M-12 -74L-19 -60L-17.5 -49L-14 -52z") + F("M12 -74L15.5 -62L14 -53L11 -56z")
+      );
+    },
 
     pillar: (F, E, L) => {
       let t = F(P.r(-46, -6, 92, 6)) + F(P.r(-36, -14, 72, 8)) + F(P.r(-24, -20, 48, 6));
@@ -1065,14 +1074,25 @@ footer a { color: var(--accent-text); }
     },
 
     ghat: (F, E, L) => {
-      let steps = "";
-      for (let i = 0; i < 7; i++) steps += P.r(-98, -(i + 1) * 4, 128 - i * 14, 4);
+      /* Varanasi: a palace row on top, stone steps down to the Ganga, two temple spires, an umbrella, boats */
+      let steps = "M-100 0V-32H-62";
+      for (let i = 0; i < 8; i++) steps += `V${-32 + 4 * (i + 1)}H${-62 + 7 * (i + 1)}`;
+      steps += "z";
+      let lines = "";
+      for (let i = 0; i < 8; i++) lines += P.r(-96, -28 + 4 * i - 1.2, 34 + 7 * (i + 1) - 4, 0.8);
       return (
-        F(steps) + F(P.r(-98, -30, 6, 30)) + E(P.r(-96, -50, 40, 22) + P.arch(-84, -28, 6, 12) + P.arch(-68, -28, 6, 12)) + F(P.merlons(-96, -56, -55, 5, 3, 5)) +
-        SPIRE(F, E, -30, -28, 46, 12) + SPIRE(F, E, 4, -28, 62, 14) +
-        F(P.r(32, -34, 3, 12)) + F(P.r(44, -34, 3, 12)) + F(P.dome(39.5, -34, 10)) + F(P.r(38.5, -48, 2, 5)) +
-        F("M44 -2q26 9 56 0l-6-7h-44z") + F(P.r(70, -32, 1.6, 24)) + F(P.tri(71.6, -32, 86, -22, 71.6, -14)) +
-        L(WAVE(10, 8))
+        E(steps + lines) +
+        E(P.r(-100, -64, 40, 32) + P.arch(-92, -32, 6, 15) + P.arch(-80, -32, 6, 15) + P.arch(-68, -32, 6, 15) + P.r(-97, -58, 3, 5) + P.r(-87, -58, 3, 5) + P.r(-77, -58, 3, 5) + P.r(-67, -58, 3, 5)) +
+        F(P.merlons(-100, -60, -69, 4, 2.4, 5)) + F(P.r(-94, -78, 26, 14)) + F(P.merlons(-94, -68, -82, 4, 2.4, 4)) +
+        E(P.r(-90, -76, 22, 12) + P.arch(-84, -64, 4, 8) + P.arch(-74, -64, 4, 8)) + F(P.dome(-79, -78, 8)) + F(P.r(-80, -92, 2, 6)) +
+        F(P.r(-100, -72, 5, 8)) + F(P.dome(-97.5, -72, 4)) + F(P.r(-64, -72, 5, 8)) + F(P.dome(-61.5, -72, 4)) +
+        F(P.r(-58, -24, 22, 5)) + SPIRE(F, E, -47, -24, 52, 11) +
+        F(P.r(-30, -12, 20, 5)) + SPIRE(F, E, -20, -12, 38, 8.5) +
+        F(P.r(-26, -12, 1.2, 12)) + F(P.r(-36, -16, 14, 1.2)) +
+        F(P.r(-9, -24, 1.4, 24)) + F("M-18 -24Q-8 -34 2 -24z") +
+        F("M18 -2q22 9 50 0l-6 -7h-38z") + F(P.r(42, -34, 1.4, 25)) + F(P.tri(43.4, -34, 60, -26, 43.4, -14)) + F(P.tri(43.4, -32, 30, -24, 43.4, -14)) +
+        F("M74 -1q12 6 26 0l-3 -5h-20z") + F(P.r(80, -14, 12, 9)) + F("M78 -14Q86 -20 94 -14z") +
+        L(WAVE(-4, 6), 1.6) + L(WAVE(34, 6), 1.6)
       );
     },
 
@@ -1165,10 +1185,10 @@ footer a { color: var(--accent-text); }
       [-24, -6, 12].map((x) => F(P.r(x, -26, 12, 2)) + F(P.r(x + 1, -29, 10, 3))).join(""),
     mosque: (F, E, L) => [-12, 0, 12].map((x) => F(P.r(x - 2, -78, 4, 5)) + F(P.dome(x, -78, 3.5))).join("") + F(P.r(-96, -4, 192, 4)) + tree(F, -100, 8) + tree(F, 98, 8) +
       F(P.r(-1, -88, 2, 8)) + F(P.circ(0, -90, 2.4)) + [-52, -28, 28, 52].map((x) => F(P.r(x - 1.5, -56, 3, 4)) + F(P.dome(x, -56, 3))).join(""),
-    statue: (F, E, L) => tree(F, -70, 12) + tree(F, 70, 12) + tree(F, -90, 8) + tree(F, 90, 8) + F(P.r(-60, -2, 120, 2)) + F(P.r(-46, -5, 92, 2)),
+    statue: (F, E, L) => tree(F, -94, 9) + tree(F, 94, 9),
     pillar: (F, E, L) => flag(F, 0, -116, 8) + tree(F, -50, 11) + tree(F, 50, 11) + F(P.r(-60, -2, 120, 2)),
     mahabodhi: (F, E, L) => F(P.r(88, -34, 3, 34)) + F(P.circ(89.5, -44, 13)) + F(P.circ(80, -36, 9)) + F(P.circ(99, -37, 8)) + F(P.r(-100, -56, 1.3, 56)) + L("M-99 -54L-62 -46M-99 -46L-66 -40M-99 -38L-70 -34", 1.6) + lamp(F, 58) + lamp(F, -60),
-    ghat: (F, E, L) => lamp(F, -12) + lamp(F, 22) + flag(F, -20, -90, 12) + tree(F, -98, 7) + F(P.circ(52, -3, 1.6)) + F(P.circ(60, -2, 1.6)) + F(P.circ(-4, -4, 1.4)) + F(P.circ(6, -2, 1.4)),
+    ghat: (F, E, L) => flag(F, -79, -98, 10) + F(P.circ(24, -4, 1.4)) + F(P.circ(34, -3, 1.2)) + F(P.circ(8, -3, 1.2)),
     himalaya: (F, E, L) => pine(F, -98, 40) + pine(F, -108, 30) + pine(F, 0, 38) + pine(F, 12, 30) + pine(F, -4, 22) + F(P.r(-24, -18, 8, 18)) + F(P.tri(-26, -18, -20, -26, -14, -18)),
     vimana: (F, E, L) => tree(F, -100, 10) + tree(F, 100, 10) + [-60, -50, 50, 60].map((x) => lamp(F, x)).join("") + F(P.r(-22, -10, 14, 6)) + F(P.circ(-12, -13, 3.5)) + F(P.tri(-12, -17, -8, -13, -12, -13)) + flag(F, 0, -114, 8),
     gurdwara: (F, E, L) => tree(F, -96, 10) + F(P.r(-26, -2, 52, 2)) + F(P.r(-30, -5, 60, 3)) + [-8, 8].map((x) => F(P.circ(x, -88, 0.1))).join("") + F(P.r(-22, -48, 2, 10)) + F(P.r(20, -48, 2, 10)),
@@ -1316,7 +1336,7 @@ footer a { color: var(--accent-text); }
     const seed = Math.round(place.lat * 100) * 1000 + Math.round(place.lon * 100);
     return `${skyBg(seed, c, night)}<g transform="translate(400 112) scale(1.25)" ${c.g || ""}>${LM[landmarkFor(place)](F, E, L)}</g>`;
   }
-  const SKY_PAGE = { far: 'class="sky-far"', near: 'class="sky-near"', bg: 'class="sky-bg"', lm: 'class="sky-lm"', ln: 'class="sky-ln"', g: "" };
+  const SKY_PAGE = { far: 'class="sky-far"', near: 'class="sky-near"', bg: 'class="sky-bg"', lm: 'class="sky-lm"', ln: 'class="sky-ln"', g: 'class="sky-grp"' };
   const SKY_CARD = { far: 'fill="#fff" fill-opacity="0.07"', near: 'fill="#fff" fill-opacity="0.2"', bg: 'fill="#fff" fill-opacity="0.13"', lm: 'fill="#fff"', ln: 'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"', g: 'opacity="0.26"' };
 
 
