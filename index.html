@@ -538,6 +538,32 @@ footer a { color: var(--accent-text); }
 .care-adv { margin: 14px 0; padding-left: 22px; font-size: 1.25rem; line-height: 1.45; display: grid; gap: 8px; }
 .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+
+/* Tools tab */
+.tl h2 small { font-weight: 500; color: var(--ink-2); font-size: .8em; }
+.tl-big { font-size: 1.05rem; font-weight: 600; margin: 8px 0; }
+.tl-st { color: var(--ink-2); font-size: .92rem; margin: 4px 0; } .tl-st em { font-style: normal; font-size: .78rem; opacity: .8; }
+.tl-load { color: var(--ink-2); }
+.tl-row { padding: 10px 0; border-top: 1px solid var(--line); } .tl-row:first-of-type { border-top: 0; }
+.tl-rh { display: flex; justify-content: space-between; gap: 10px; } .tl-rh span { color: var(--ink-2); font-size: .85rem; white-space: nowrap; }
+.tl-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.tl-lab { display: flex; flex-direction: column; gap: 4px; font-size: .82rem; color: var(--ink-2); }
+.tin { font: inherit; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); min-width: 0; }
+.tl-pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .8rem; font-weight: 600; vertical-align: middle; }
+.tl-ok { background: #d6f0dc; color: #14532d; } .tl-mid { background: #fdecc4; color: #7a4a00; } .tl-bad { background: #fbd5d5; color: #8a1c1c; }
+.tl-midt { color: #b36b00; } .tl-badt { color: #c0392b; }
+.tl-dot { display: block; width: 14px; height: 14px; border-radius: 50%; margin: 4px 0; } .tl-dot.tl-ok { background: #3aa65a; } .tl-dot.tl-mid { background: #e6a117; } .tl-dot.tl-bad { background: #d94141; }
+.tl-past { opacity: .5; }
+.tl-bars { display: flex; align-items: flex-end; gap: 3px; height: 80px; margin: 10px 0; }
+.tl-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.tl-col i { width: 100%; background: var(--line); border-radius: 3px 3px 0 0; } .tl-col i.tl-wet { background: #3b8fd9; }
+.tl-col span { font-size: .62rem; color: var(--ink-2); height: 12px; }
+.tl-days { margin-top: 10px; } .tl-day { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); font-size: .78rem; } .tl-day.cur { outline: 2px solid var(--accent, #0F4F7A); }
+.tl-day i { font-style: normal; padding: 1px 6px; border-radius: 99px; }
+.tl-step { display: flex; align-items: center; gap: 16px; margin: 8px 0; } .tl-step b { font-size: 1.5rem; min-width: 64px; text-align: center; }
+.tl-rainbtn { margin: 6px 0 10px; display: block; }
+.banner.tl-now { background: #dcecff; color: #0b3d6e; }
+@media (max-width: 420px) { .tl-form { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -645,7 +671,7 @@ footer a { color: var(--accent-text); }
     }
   };
 
-  const VIEWS = ["weather", "farm", "travel", "plan", "radar", "compare", "cricket", "monsoon"];
+  const VIEWS = ["weather", "farm", "travel", "plan", "tools", "radar", "compare", "cricket", "monsoon"];
   const savedLang = store.get("lang", "en");
   const savedView = store.get("view", "weather");
   const state = {
@@ -1563,6 +1589,7 @@ footer a { color: var(--accent-text); }
     plan: svgi('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
     radar: svgi('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-5"/>'),
     compare: svgi('<path d="M5 20V10M12 20V4M19 20v-7"/>'),
+    tools: svgi('<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'),
     cricket: svgi('<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5c3 3 3 8 0 11M17.5 6.5c-3 3-3 8 0 11"/>'),
     monsoon: svgi('<path d="M7 14h10a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 7.5 7.5 3.3 3.3 0 0 0 7 14z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>')
   };
@@ -1645,7 +1672,7 @@ footer a { color: var(--accent-text); }
     if (state.status === "error") { v.innerHTML = stateCard(t("errNet"), "retry"); return; }
     if (state.status !== "ready") return;
 
-    v.innerHTML = state.view === "farm" ? farmHtml() : state.view === "travel" ? travelHtml() : state.view === "compare" ? compareHtml() : state.view === "plan" ? planHtml() : weatherHtml();
+    v.innerHTML = state.view === "farm" ? farmHtml() : state.view === "travel" ? travelHtml() : state.view === "compare" ? compareHtml() : state.view === "plan" ? planHtml() : state.view === "tools" ? toolsHtml() : nowBanner() + weatherHtml();
     document.title = state.alerts.length ? `(${state.alerts.length}) Mausam` : "Mausam";
   }
 
@@ -2093,6 +2120,8 @@ footer a { color: var(--accent-text); }
     if (state.view === "weather" && state.status === "ready") loadMarine();
     if (state.view === "compare" && state.status === "ready") ensureCompare();
     if (state.view === "cricket") ensureCricket();
+    if (state.view === "weather" && state.status === "ready") loadHour();
+    if (state.view === "tools") toolsEnsure();
   }
 
   function pick(place) {
@@ -3373,6 +3402,451 @@ footer a { color: var(--accent-text); }
     else if (act === "field-open") { const x = state.fields[+b.dataset.i]; if (x) pick({ name: x.name, sub: "", lat: x.lat, lon: x.lon }); }
   });
 
+
+  /* ================= Tools tab: rain-in-next-hour, train weather, festivals, wedding, health, crop disease, kite, predict ================= */
+  Object.assign(LANGS.en, { viewTools: "Tools" });
+  Object.assign(LANGS.hi || (LANGS.hi = {}), { viewTools: "टूल्स" });
+  const X = (en, hi) => (state.lang === "hi" && hi ? hi : en);
+  const TL = {
+    mode: store.get("toolMode", "hour"), d: {},
+    in: { from: "", to: "", dep: "20:00", dayOff: 0, spd: 55, date: "", crop: store.get("toolCrop", "potato"), kday: 0, guess: null, rain: false }
+  };
+  const TMODES = [
+    ["hour", "Rain now", "बारिश अभी"], ["train", "Train trip", "ट्रेन सफर"], ["fest", "Festivals", "त्योहार"], ["wed", "Wedding date", "शादी की तारीख"],
+    ["health", "Health", "सेहत"], ["crop", "Crop disease", "फसल रोग"], ["kite", "Kite", "पतंग"], ["game", "Predict", "अनुमान खेल"]
+  ];
+  const addD = (s, n) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + n)).toISOString().slice(0, 10);
+  const daysBetween = (a, b) => Math.round((Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10)) - Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10))) / 864e5);
+  const istNowStr = () => new Date(Date.now() + 19800000).toISOString().slice(0, 16);
+  const nice = (s) => new Date(s + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const hav = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+  const jmemo = new Map();
+  async function jget(url) {
+    const hit = jmemo.get(url);
+    if (hit && Date.now() - hit.at < 600000) return hit.j;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error("http " + r.status);
+    const j = await r.json();
+    jmemo.set(url, { at: Date.now(), j });
+    if (jmemo.size > 40) jmemo.delete(jmemo.keys().next().value);
+    return j;
+  }
+  const FC = (p, extra) => `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&timezone=Asia%2FKolkata&${extra}`;
+  function tload(mode, k, fn) {
+    const o = TL.d[mode];
+    if (o && o.key === k && (o.status === "loading" || o.status === "error" || (o.status === "ready" && Date.now() - o.at < 600000))) return;
+    TL.d[mode] = { key: k, status: "loading", at: Date.now() };
+    fn().then((data) => { TL.d[mode] = { key: k, status: "ready", at: Date.now(), data }; })
+      .catch((e) => { TL.d[mode] = { key: k, status: "error", at: Date.now(), err: String((e && e.message) || e) }; })
+      .then(() => { if (state.view === "tools" || (mode === "hour" && state.view === "weather")) render(); });
+  }
+  const dget = (mode) => { const o = TL.d[mode]; return o && state.place && o.key.indexOf(key(state.place)) === 0 ? o : null; };
+  const loadingCard = () => `<section class="card tl"><p class="tl-load">${esc(X("Loading…", "लोड हो रहा है…"))}</p></section>`;
+  const errCard = () => `<section class="card tl"><p>${esc(X("Could not load this. Check your internet.", "लोड नहीं हो सका। इंटरनेट जाँचें।"))}</p><button type="button" class="btn" data-tact="retry">${esc(t("retry"))}</button></section>`;
+  const lvl = (v, hi, med) => (v >= hi ? 2 : v >= med ? 1 : 0);
+  const LV = [["Low", "कम", "tl-ok"], ["Moderate", "मध्यम", "tl-mid"], ["High", "ज़्यादा", "tl-bad"]];
+  const pill = (l) => `<span class="tl-pill ${LV[l][2]}">${esc(X(LV[l][0], LV[l][1]))}</span>`;
+  const disc = (en, hi) => `<p class="note">${esc(X(en, hi))}</p>`;
+
+  /* ---- 1. rain in the next hour ---- */
+  function loadHour() {
+    const p = state.place;
+    tload("hour", key(p), async () => {
+      const j = await jget(FC(p, "minutely_15=precipitation&forecast_minutely_15=20"));
+      const m = j.minutely_15;
+      if (!m || !m.time) throw new Error("no minutely");
+      const now = istNowStr(), fl = now.slice(0, 14) + String(Math.floor(+now.slice(14, 16) / 15) * 15).padStart(2, "0");
+      let i0 = m.time.findIndex((x) => x >= fl);
+      if (i0 < 0) i0 = 0;
+      return { t: m.time.slice(i0, i0 + 16), p: m.precipitation.slice(i0, i0 + 16).map((v) => v || 0) };
+    });
+  }
+  function nowInfo() {
+    const o = dget("hour");
+    if (!o || o.status !== "ready") return null;
+    const p = o.data.p, wet = p.map((v) => v >= 0.1);
+    if (wet[0]) {
+      let e = wet.findIndex((v, i) => i > 0 && !v && !wet[i + 1]);
+      return { kind: "now", min: e < 0 ? null : e * 15, mm: p.slice(0, e < 0 ? 16 : e).reduce((a, b) => a + b, 0), p };
+    }
+    const s = wet.findIndex(Boolean);
+    if (s < 0) return { kind: "dry", p };
+    let e = wet.findIndex((v, i) => i > s && !v && !wet[i + 1]);
+    if (e < 0) e = 16;
+    return { kind: "soon", min: s * 15, dur: (e - s) * 15, mm: p.slice(s, e).reduce((a, b) => a + b, 0), p };
+  }
+  const nowLine = (n) => n.kind === "now"
+    ? X(`Raining now${n.min ? ", likely to ease in about " + n.min + " min" : " and may continue for the next few hours"}.`, `अभी बारिश हो रही है${n.min ? "; करीब " + n.min + " मिनट में रुक सकती है" : "; अगले कुछ घंटे जारी रह सकती है"}।`)
+    : n.kind === "soon"
+      ? X(`Rain likely in about ${n.min} min, lasting about ${n.dur} min.`, `करीब ${n.min} मिनट में बारिश आ सकती है, लगभग ${n.dur} मिनट तक।`)
+      : X("No rain expected in the next 4 hours.", "अगले 4 घंटे बारिश की उम्मीद नहीं।");
+  function nowBanner() {
+    const n = nowInfo();
+    return n && n.kind !== "dry" ? `<p class="banner tl-now" role="status">☔ ${esc(nowLine(n))}</p>` : "";
+  }
+  function hourBody() {
+    const o = dget("hour");
+    if (!o || o.status === "loading") return loadingCard();
+    if (o.status === "error") return errCard();
+    const n = nowInfo(), mx = Math.max(1, ...n.p);
+    const bars = n.p.map((v, i) => `<div class="tl-col"><i style="height:${Math.round((v / mx) * 56) + (v >= 0.1 ? 4 : 1)}px" class="${v >= 0.1 ? "tl-wet" : ""}"></i><span>${i % 4 === 0 ? esc(o.data.t[i].slice(11, 16)) : ""}</span></div>`).join("");
+    return `<section class="card tl"><h2>${esc(X("Rain in the next hours", "अगले घंटों में बारिश"))}</h2><p class="tl-big">${esc(nowLine(n))}</p>
+      <div class="tl-bars">${bars}</div>${disc("Each bar is 15 minutes. Short-range rain is hard to predict exactly; treat it as a guide.", "हर बार 15 मिनट का है। कम समय की बारिश का सही अनुमान कठिन है; इसे मार्गदर्शन मानें।")}</section>`;
+  }
+
+  /* ---- shared history (for festivals and wedding) ---- */
+  function loadHist() {
+    const p = state.place;
+    tload("hist", key(p), async () => {
+      const j = await jget(`https://archive-api.open-meteo.com/v1/archive?latitude=${p.lat}&longitude=${p.lon}&start_date=2019-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FKolkata`);
+      const m = {};
+      j.daily.time.forEach((d, i) => { m[d] = [j.daily.temperature_2m_max[i], j.daily.temperature_2m_min[i], j.daily.precipitation_sum[i]]; });
+      return m;
+    });
+  }
+  function clim(h, ds) {
+    let n = 0, hi = 0, lo = 0, r = 0, hv = 0;
+    for (let y = 2019; y <= 2025; y++) for (let off = -1; off <= 1; off++) {
+      const v = h[addD(y + ds.slice(4), off)];
+      if (!v || v[0] == null) continue;
+      n++; hi += v[0]; lo += v[1]; if ((v[2] || 0) >= 2.5) r++; if ((v[2] || 0) >= 20) hv++;
+    }
+    return n ? { n, hi: hi / n, lo: lo / n, rain: Math.round((r / n) * 100), heavy: Math.round((hv / n) * 100) } : null;
+  }
+  function dayInfo(ds, hist) {
+    const w = state.w, di = w ? w.daily.time.indexOf(ds) : -1;
+    if (di >= 0) return { src: "fc", hi: w.daily.temperature_2m_max[di], lo: w.daily.temperature_2m_min[di], rain: w.daily.precipitation_probability_max[di], mm: w.daily.precipitation_sum[di] };
+    const c = hist && clim(hist, ds);
+    return c ? { src: "cl", hi: c.hi, lo: c.lo, rain: c.rain, heavy: c.heavy } : null;
+  }
+  const genTip = (i, lat) => {
+    const a = [];
+    if (i.rain >= 30) a.push(X("Rain is quite possible: keep a cover or an indoor backup.", "बारिश की अच्छी संभावना: कवर या अंदर का इंतज़ाम रखें।"));
+    if (i.hi >= 37) a.push(X("Very hot: plan outdoor parts early morning or evening and keep water ready.", "बहुत गर्मी: बाहर के काम सुबह या शाम को रखें, पानी तैयार रखें।"));
+    if (i.lo <= 8) a.push(X("Cold: carry warm clothes" + (lat >= 24 ? "; fog is possible in the north." : "."), "ठंड: गर्म कपड़े रखें" + (lat >= 24 ? "; उत्तर में कोहरा हो सकता है।" : "।")));
+    if (!a.length) a.push(X("Weather looks comfortable for outdoor plans.", "बाहर की योजना के लिए मौसम ठीक रहने की उम्मीद है।"));
+    return a.join(" ");
+  };
+
+  /* ---- 3. festivals ---- */
+  const FIXED = [["01-13", "Lohri", "लोहड़ी"], ["01-14", "Makar Sankranti / Pongal / Uttarayan", "मकर संक्रांति / पोंगल"], ["01-26", "Republic Day", "गणतंत्र दिवस"], ["04-14", "Baisakhi", "बैसाखी"], ["08-15", "Independence Day", "स्वतंत्रता दिवस"], ["10-02", "Gandhi Jayanti", "गांधी जयंती"], ["12-25", "Christmas", "क्रिसमस"], ["12-31", "New Year's Eve", "नव वर्ष की पूर्व संध्या"]];
+  const LUNAR = [["2027-02-11", "Vasant Panchami", "वसंत पंचमी"], ["2027-03-06", "Maha Shivratri", "महाशिवरात्रि"], ["2027-03-10", "Eid-ul-Fitr (moon-dependent)", "ईद-उल-फ़ितर (चाँद पर निर्भर)"], ["2027-03-22", "Holi", "होली"], ["2027-04-15", "Ram Navami", "राम नवमी"], ["2027-09-04", "Ganesh Chaturthi", "गणेश चतुर्थी"], ["2027-10-09", "Dussehra", "दशहरा"], ["2027-10-29", "Diwali", "दिवाली"], ["2027-11-04", "Chhath Puja", "छठ पूजा"]];
+  const FTIP = {
+    "Diwali": ["Firecracker smoke and stubble season: AQI is usually poor in north India. Wear a mask outdoors.", "पटाखों का धुआँ और पराली का मौसम: उत्तर भारत में AQI अक्सर खराब रहता है। बाहर मास्क पहनें।"],
+    "Dussehra": ["Post-monsoon: pleasant but showers can linger in the south and east.", "मानसून के बाद: मौसम सुहावना, दक्षिण और पूर्व में बौछारें संभव।"],
+    "Chhath Puja": ["River-bank mornings are cool and foggy in the north; AQI can be poor.", "उत्तर में घाट की सुबह ठंडी और धुंध भरी, AQI खराब हो सकता है।"],
+    "Holi": ["Usually warm and dry. Use sunscreen, drink water, keep colours away from eyes.", "आमतौर पर गर्म और सूखा। सनस्क्रीन लगाएँ, पानी पिएँ, रंग आँखों से दूर रखें।"],
+    "Ganesh Chaturthi": ["Monsoon rain is likely during visarjan: carry rain cover.", "विसर्जन के समय मानसूनी बारिश संभव: रेन कवर रखें।"],
+    "Lohri": ["Cold evenings around the bonfire; fog is common in the north.", "अलाव की ठंडी शामें; उत्तर में कोहरा आम है।"],
+    "Makar Sankranti / Pongal / Uttarayan": ["Cold mornings; afternoons are good for kites. Check the Kite tab.", "ठंडी सुबह; दोपहर पतंग के लिए अच्छी। पतंग टैब देखें।"],
+    "Republic Day": ["Delhi parade mornings are cold and often foggy.", "दिल्ली परेड की सुबह ठंडी और अक्सर कोहरे वाली होती है।"]
+  };
+  function upcomingFest() {
+    const today = istDate(), y = +today.slice(0, 4), out = [];
+    FIXED.forEach(([md, en, hi]) => { let d = y + "-" + md; if (d < today) d = y + 1 + "-" + md; out.push([d, en, hi]); });
+    LUNAR.forEach(([d, en, hi]) => { if (d >= today) out.push([d, en, hi]); });
+    return out.sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(0, 8);
+  }
+  function festBody() {
+    const h = dget("hist");
+    if (!h || h.status === "loading") return loadingCard();
+    if (h.status === "error") return errCard();
+    const today = istDate();
+    const cards = upcomingFest().map(([d, en, hi]) => {
+      const i = dayInfo(d, h.data), n = daysBetween(today, d);
+      const nm = X(en, hi), tip = (FTIP[en] ? X(FTIP[en][0], FTIP[en][1]) + " " : "") + (i ? genTip(i, state.place.lat) : "");
+      return `<article class="tl-row"><div class="tl-rh"><strong>${esc(nm)}</strong><span>${esc(nice(d))} · ${esc(n === 0 ? X("today", "आज") : n === 1 ? X("tomorrow", "कल") : X(`in ${n} days`, `${n} दिन में`))}</span></div>
+        ${i ? `<p class="tl-st">${deg(i.hi)} / ${deg(i.lo)} · ☔ ${Math.round(i.rain)}% <em>${esc(i.src === "fc" ? X("forecast", "पूर्वानुमान") : X("typical, last 7 years", "सामान्य, पिछले 7 साल"))}</em></p>` : ""}<p>${esc(tip)}</p></article>`;
+    }).join("");
+    return `<section class="card tl"><h2>${esc(X("Festival weather", "त्योहारों का मौसम"))}</h2>${cards}${disc("Within 7 days this is a forecast; further out it is what usually happens on those dates. Some lunar festival dates are approximate: check your local calendar.", "7 दिन के अंदर यह पूर्वानुमान है; उससे आगे उन तारीखों पर आमतौर पर जैसा मौसम रहता है। कुछ चंद्र तिथियाँ अनुमानित हैं: अपना स्थानीय कैलेंडर देखें।")}</section>`;
+  }
+
+  /* ---- 4. wedding date checker ---- */
+  function wedBody() {
+    const h = dget("hist");
+    if (!h || h.status === "loading") return loadingCard();
+    if (h.status === "error") return errCard();
+    const today = istDate();
+    if (!TL.in.date) TL.in.date = addD(today, 45);
+    const d = TL.in.date, i = dayInfo(d, h.data);
+    const nb = [-3, -2, -1, 0, 1, 2, 3].map((o) => { const dd = addD(d, o), x = dayInfo(dd, h.data); return { dd, x }; });
+    const risk = i ? lvl(i.rain, 40, 20) : 0;
+    const best = nb.filter((q) => q.x).sort((a, b) => a.x.rain - b.x.rain)[0];
+    return `<section class="card tl"><h2>${esc(X("Wedding or event date", "शादी या कार्यक्रम की तारीख"))}</h2>
+      <label class="tl-lab">${esc(X("Pick a date", "तारीख चुनें"))}<input type="date" class="tin" data-tin="date" value="${esc(d)}" min="${esc(today)}"></label>
+      ${i ? `<p class="tl-big">${esc(X("Rain risk", "बारिश का जोखिम"))}: ${pill(risk)}</p>
+      <p class="tl-st">${deg(i.hi)} / ${deg(i.lo)} · ☔ ${Math.round(i.rain)}%${i.heavy != null ? " · " + esc(X(`heavy rain on ${i.heavy}% of similar days`, `ऐसे ${i.heavy}% दिनों में भारी बारिश`)) : ""} <em>${esc(i.src === "fc" ? X("forecast", "पूर्वानुमान") : X("typical, last 7 years", "सामान्य, पिछले 7 साल"))}</em></p>
+      <p>${esc(genTip(i, state.place.lat))}</p>` : `<p>${esc(X("No data for that date.", "उस तारीख का डेटा नहीं।"))}</p>`}
+      <div class="chip-row tl-days">${nb.map((q) => `<span class="tl-day${q.dd === d ? " cur" : ""}"><b>${esc(nice(q.dd).slice(0, 6))}</b><i class="${q.x ? LV[lvl(q.x.rain, 40, 20)][2] : ""}">${q.x ? Math.round(q.x.rain) + "%" : "–"}</i></span>`).join("")}</div>
+      ${best && best.dd !== d ? `<p class="note">${esc(X(`Nearby best day for dry weather: ${nice(best.dd)} (${Math.round(best.x.rain)}% rain).`, `आसपास सबसे सूखा दिन: ${nice(best.dd)} (${Math.round(best.x.rain)}% बारिश)।`))}</p>` : ""}
+      ${disc("Based on past weather on similar dates, not a forecast. Rain chance = share of those days with at least 2.5 mm.", "यह समान तारीखों के पुराने मौसम पर आधारित है, पूर्वानुमान नहीं। बारिश की संभावना = ऐसे दिनों का हिस्सा जिनमें कम से कम 2.5 मिमी बारिश हुई।")}</section>`;
+  }
+
+  /* ---- 2. train journey ---- */
+  async function findPlace(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return null;
+    const c = CITIES.find((x) => { const n = t("city." + x.id).toLowerCase(); return n === q || n.indexOf(q) === 0 || x.id === q; });
+    if (c) return { name: t("city." + c.id), lat: c.lat, lon: c.lon };
+    const j = await jget("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&format=json&countryCode=IN");
+    const r = j.results && j.results[0];
+    return r ? { name: r.name, lat: r.latitude, lon: r.longitude } : null;
+  }
+  const nearName = (lat, lon) => { let b = null, bd = 70; CITIES.forEach((c) => { const d = hav(lat, lon, c.lat, c.lon); if (d < bd) { bd = d; b = t("city." + c.id); } }); return b; };
+  function loadTrain() {
+    const { from, to, dep, dayOff, spd } = TL.in;
+    tload("train", [key(state.place), from, to, dep, dayOff, spd].join("|"), async () => {
+      const [f, g] = await Promise.all([findPlace(from), findPlace(to)]);
+      if (!f || !g) throw new Error("place");
+      const dist = hav(f.lat, f.lon, g.lat, g.lon) * 1.25, n = Math.max(3, Math.min(9, Math.round(dist / 130) + 1));
+      const pts = [];
+      for (let i = 0; i < n; i++) { const k = i / (n - 1); pts.push({ lat: f.lat + (g.lat - f.lat) * k, lon: f.lon + (g.lon - f.lon) * k, k }); }
+      const j = await jget(`https://api.open-meteo.com/v1/forecast?latitude=${pts.map((p) => p.lat.toFixed(3)).join(",")}&longitude=${pts.map((p) => p.lon.toFixed(3)).join(",")}&hourly=temperature_2m,visibility,precipitation_probability,weather_code&forecast_days=3&timezone=Asia%2FKolkata`);
+      const arr = Array.isArray(j) ? j : [j];
+      const depStr = addD(istDate(), +dayOff) + "T" + dep;
+      const base = Date.UTC(+depStr.slice(0, 4), +depStr.slice(5, 7) - 1, +depStr.slice(8, 10), +depStr.slice(11, 13), +depStr.slice(14, 16));
+      const rows = pts.map((p, i) => {
+        const eta = new Date(base + p.k * (dist / Math.max(20, +spd || 55)) * 3600000).toISOString().slice(0, 16);
+        const hh = arr[i].hourly, ix = hh.time.indexOf(eta.slice(0, 13) + ":00");
+        const label = i === 0 ? f.name : i === n - 1 ? g.name : nearName(p.lat, p.lon) || X(`~${Math.round(p.k * dist)} km`, `~${Math.round(p.k * dist)} किमी`);
+        return { eta, label, ix, t: ix >= 0 ? hh.temperature_2m[ix] : null, vis: ix >= 0 ? hh.visibility[ix] : null, pr: ix >= 0 ? hh.precipitation_probability[ix] : null, code: ix >= 0 ? hh.weather_code[ix] : null };
+      });
+      return { rows, dist: Math.round(dist), f: f.name, g: g.name };
+    });
+  }
+  const fogL = (v) => (v == null ? -1 : v < 50 ? 4 : v < 200 ? 3 : v < 500 ? 2 : v < 1000 ? 1 : 0);
+  const FOG = [["Clear", "साफ़"], ["Mist", "धुंध"], ["Moderate fog", "मध्यम कोहरा"], ["Dense fog", "घना कोहरा"], ["Very dense fog", "बहुत घना कोहरा"]];
+  function trainBody() {
+    const names = CITIES.map((c) => `<option value="${esc(t("city." + c.id))}">`).join("");
+    const o = TL.d.train && TL.d.train.key.indexOf(key(state.place)) === 0 ? TL.d.train : null;
+    const form = `<section class="card tl"><h2>${esc(X("Weather along your train route", "ट्रेन रूट का मौसम"))}</h2>
+      <datalist id="tl-cities">${names}</datalist>
+      <div class="tl-form">
+        <label class="tl-lab">${esc(X("From", "कहाँ से"))}<input class="tin" id="t-from" list="tl-cities" value="${esc(TL.in.from)}" autocomplete="off"></label>
+        <label class="tl-lab">${esc(X("To", "कहाँ तक"))}<input class="tin" id="t-to" list="tl-cities" value="${esc(TL.in.to)}" autocomplete="off"></label>
+        <label class="tl-lab">${esc(X("Departs", "प्रस्थान"))}<input type="time" class="tin" id="t-dep" value="${esc(TL.in.dep)}"></label>
+        <label class="tl-lab">${esc(X("Day", "दिन"))}<select class="tin" id="t-day"><option value="0"${TL.in.dayOff == 0 ? " selected" : ""}>${esc(t("today"))}</option><option value="1"${TL.in.dayOff == 1 ? " selected" : ""}>${esc(t("tomorrow"))}</option></select></label>
+        <label class="tl-lab">${esc(X("Avg speed km/h", "औसत गति किमी/घं"))}<input type="number" class="tin" id="t-spd" min="25" max="130" value="${esc(TL.in.spd)}"></label>
+      </div><button type="button" class="btn" data-tact="train-go">${esc(X("Check route", "रूट जाँचें"))}</button></section>`;
+    if (!o) return form;
+    if (o.status === "loading") return form + loadingCard();
+    if (o.status === "error") return form + `<section class="card tl"><p>${esc(o.err === "place" ? X("Could not find one of those places. Try the city name.", "इनमें से कोई जगह नहीं मिली। शहर का नाम लिखें।") : X("Could not load this. Check your internet.", "लोड नहीं हो सका। इंटरनेट जाँचें।"))}</p></section>`;
+    const d = o.data, worst = Math.max(...d.rows.map((r) => fogL(r.vis)));
+    const wet = d.rows.some((r) => (r.pr || 0) >= 60);
+    const rows = d.rows.map((r) => {
+      const f = fogL(r.vis);
+      return `<article class="tl-row"><div class="tl-rh"><strong>${esc(r.label)}</strong><span>${esc(r.eta.slice(11, 16))}${r.eta.slice(0, 10) !== istDate() ? " (" + esc(nice(r.eta.slice(0, 10)).slice(0, 6)) + ")" : ""}</span></div>
+        ${r.ix < 0 ? `<p class="tl-st">${esc(X("Beyond the forecast range", "पूर्वानुमान की सीमा से बाहर"))}</p>` : `<p class="tl-st">${deg(r.t)} · ${esc(t(condKey(r.code)))} · ☔ ${Math.round(r.pr || 0)}%${f > 0 ? ` · <b class="${f >= 3 ? "tl-badt" : "tl-midt"}">${esc(X(FOG[f][0], FOG[f][1]))}</b>` : ""}</p>`}</article>`;
+    }).join("");
+    const sum = worst >= 3 ? X("Dense fog is likely on part of this route: expect slow running and delays. Check the live train status before leaving.", "इस रूट के कुछ हिस्से में घना कोहरा संभव: ट्रेन धीमी या लेट हो सकती है। निकलने से पहले लाइव ट्रेन स्टेटस देखें।")
+      : worst >= 1 ? X("Light fog or mist possible in places; small delays are possible.", "कहीं-कहीं हल्का कोहरा या धुंध संभव; थोड़ी देरी हो सकती है।")
+        : wet ? X("Rain is likely on part of the route; keep luggage covered.", "रूट के कुछ हिस्से में बारिश संभव; सामान ढक कर रखें।") : X("No fog or heavy rain expected along the route.", "रूट पर कोहरे या भारी बारिश की उम्मीद नहीं।");
+    return form + `<section class="card tl"><h2>${esc(d.f)} → ${esc(d.g)} <small>~${d.dist} km</small></h2><p class="tl-big">${esc(sum)}</p>${rows}${disc("Times are estimated from your average speed, in a straight line between the two cities, so real stops and timing will differ. Not for railway safety decisions.", "समय आपकी औसत गति और दोनों शहरों के बीच सीधी रेखा से अनुमानित हैं, इसलिए असली स्टेशन और समय अलग होंगे। रेलवे सुरक्षा निर्णय के लिए नहीं।")}</section>`;
+  }
+
+  /* ---- 5. health: mosquito, heat work planner, smog ---- */
+  function loadHealth() {
+    const p = state.place;
+    tload("health", key(p), async () => {
+      const [f, a] = await Promise.all([
+        jget(FC(p, "past_days=7&forecast_days=3&daily=precipitation_sum,temperature_2m_mean,relative_humidity_2m_mean")),
+        jget(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&timezone=Asia%2FKolkata&hourly=pm2_5&forecast_days=2`).catch(() => null)
+      ]);
+      return { f, a };
+    });
+  }
+  const PMB = [[30, 0], [60, 0], [90, 1], [120, 2], [250, 2]];
+  const pmLevel = (v) => (v <= 60 ? 0 : v <= 120 ? 1 : 2);
+  function healthBody() {
+    const o = dget("health");
+    if (!o || o.status === "loading") return loadingCard();
+    if (o.status === "error") return errCard();
+    const { f, a } = o.data, dl = f.daily, today = istDate(), ti = dl.time.indexOf(today);
+    const past = dl.time.map((d, i) => i).filter((i) => i < ti && i >= ti - 7);
+    const rain7 = past.reduce((s, i) => s + (dl.precipitation_sum[i] || 0), 0);
+    const tm = dl.temperature_2m_mean[ti], hm = dl.relative_humidity_2m_mean[ti];
+    let ms = 0;
+    ms += tm >= 22 && tm <= 32 ? 40 : tm >= 18 && tm <= 35 ? 20 : 0;
+    ms += hm >= 60 ? Math.min(30, ((hm - 50) / 40) * 30) : 0;
+    ms += Math.min(30, (rain7 / 40) * 30);
+    const ml = ms >= 60 ? 2 : ms >= 35 ? 1 : 0;
+    const mq = `<section class="card tl"><h2>${esc(X("Mosquito and dengue risk", "मच्छर और डेंगू का जोखिम"))}</h2><p class="tl-big">${pill(ml)}</p>
+      <p class="tl-st">${deg(tm)} · ${Math.round(hm)}% ${esc(X("humidity", "नमी"))} · ${Math.round(rain7)} mm ${esc(X("rain in last 7 days", "पिछले 7 दिन की बारिश"))}</p>
+      <p>${esc(ml >= 2 ? X("Warm, humid and wet: mosquitoes breed fast. Empty standing water (coolers, pots, tyres) weekly, use nets or repellent, and see a doctor for fever.", "गर्म, नम और गीला मौसम: मच्छर तेज़ी से पनपते हैं। कूलर, गमले, टायर का जमा पानी हर हफ्ते खाली करें, मच्छरदानी या रिपेलेंट लें, बुखार में डॉक्टर को दिखाएँ।") : ml === 1 ? X("Moderate: remove standing water and cover up in the evening.", "मध्यम: जमा पानी हटाएँ और शाम को पूरे कपड़े पहनें।") : X("Low: conditions are not ideal for mosquitoes right now.", "कम: अभी मौसम मच्छरों के लिए अनुकूल नहीं है।"))}</p>
+      ${disc("A simple weather-based guide, not a disease forecast. Follow local health department advice.", "यह मौसम पर आधारित सरल मार्गदर्शन है, बीमारी का पूर्वानुमान नहीं। स्थानीय स्वास्थ्य विभाग की सलाह मानें।")}</section>`;
+
+    const w = state.w, h = w.hourly, hs = [];
+    for (let hr = 6; hr <= 19; hr++) { const ix = h.time.indexOf(today + "T" + String(hr).padStart(2, "0") + ":00"); if (ix >= 0) hs.push([hr, h.apparent_temperature[ix]]); }
+    const hl = (v) => (v >= 41 ? 2 : v >= 35 ? 1 : 0);
+    const mx = Math.max(...hs.map((x) => x[1]), 0);
+    const safe = hs.filter((x) => x[1] < 32).map((x) => x[0]);
+    const win = (arr) => { if (!arr.length) return null; let b = [arr[0], arr[0]], cur = [arr[0], arr[0]]; arr.forEach((v, i) => { if (i && v === arr[i - 1] + 1) cur[1] = v; else cur = [v, v]; if (cur[1] - cur[0] > b[1] - b[0]) b = cur.slice(); }); return b; };
+    const sw = win(safe);
+    const hv = hl(mx);
+    const heat = `<section class="card tl"><h2>${esc(X("Heat: outdoor work planner", "गर्मी: बाहर काम की योजना"))}</h2><p class="tl-big">${esc(X("Today's peak feels like", "आज सबसे ज़्यादा महसूस होगा"))} ${deg(mx)} ${pill(hv)}</p>
+      <div class="hc-row">${hs.map(([hr, v]) => `<div class="hc"><span>${esc(hour12(hr))}</span><i class="tl-dot ${LV[hl(v)][2]}"></i><small>${deg(v)}</small></div>`).join("")}</div>
+      <p>${esc(sw ? X(`Best hours for heavy work: ${hour12(sw[0])} to ${hour12(sw[1] + 1)}.`, `भारी काम के लिए सबसे अच्छा समय: ${hour12(sw[0])} से ${hour12(sw[1] + 1)}।`) : X("No cool window today: keep breaks frequent and work in shade.", "आज ठंडा समय नहीं है: बार-बार आराम करें और छाँव में काम करें।"))}</p>
+      <p>${esc(hv === 2 ? X("Danger: avoid heavy outdoor work at midday. Rest in shade, drink water every 15–20 minutes, watch for dizziness and cramps.", "खतरा: दोपहर में भारी बाहरी काम से बचें। छाँव में आराम करें, हर 15–20 मिनट में पानी पिएँ, चक्कर और ऐंठन पर ध्यान दें।") : hv === 1 ? X("Take a 10–15 minute shade break every hour and drink water often; add ORS or lemon-salt water if sweating a lot.", "हर घंटे 10–15 मिनट छाँव में आराम करें और पानी पीते रहें; ज़्यादा पसीना आए तो ORS या नींबू-नमक का पानी लें।") : X("Heat stress is low. Stay hydrated as usual.", "गर्मी का तनाव कम है। हमेशा की तरह पानी पीते रहें।"))}</p></section>`;
+
+    let smog = "";
+    if (a && a.hourly) {
+      const nowH = istNowStr().slice(0, 13) + ":00", ix0 = a.hourly.time.findIndex((x) => x >= nowH);
+      const sl = a.hourly.time.map((x, i) => [x, a.hourly.pm2_5[i]]).slice(ix0, ix0 + 24).filter((x) => x[1] != null);
+      if (sl.length > 3) {
+        let bi = 0, bv = 1e9;
+        for (let i = 0; i + 2 < sl.length; i++) { const v = (sl[i][1] + sl[i + 1][1] + sl[i + 2][1]) / 3; if (v < bv) { bv = v; bi = i; } }
+        const cur = sl[0][1], lv = pmLevel(cur);
+        smog = `<section class="card tl"><h2>${esc(X("Air and smog guide", "हवा और स्मॉग गाइड"))}</h2><p class="tl-big">PM2.5 ${Math.round(cur)} µg/m³ ${pill(lv)}</p>
+          <div class="hc-row">${sl.filter((x, i) => i % 2 === 0).slice(0, 12).map(([tm2, v]) => `<div class="hc"><span>${esc(hour12(+tm2.slice(11, 13)))}</span><i class="tl-dot ${LV[pmLevel(v)][2]}"></i><small>${Math.round(v)}</small></div>`).join("")}</div>
+          <p>${esc(X(`Cleanest time to walk or exercise outdoors: ${hour12(+sl[bi][0].slice(11, 13))} to ${hour12(+sl[bi + 2][0].slice(11, 13) + 1)} (about ${Math.round(bv)} µg/m³).`, `बाहर टहलने या कसरत का सबसे साफ़ समय: ${hour12(+sl[bi][0].slice(11, 13))} से ${hour12(+sl[bi + 2][0].slice(11, 13) + 1)} (करीब ${Math.round(bv)} µg/m³)।`))}</p>
+          <p>${esc(lv === 2 ? X("Air is unhealthy: wear an N95 mask outdoors, avoid hard exercise outside, keep windows closed, and keep children and elders indoors.", "हवा खराब है: बाहर N95 मास्क पहनें, बाहर भारी कसरत न करें, खिड़कियाँ बंद रखें, बच्चों और बुज़ुर्गों को घर में रखें।") : lv === 1 ? X("Moderate: sensitive people (asthma, heart or lung disease) should limit time outside.", "मध्यम: दमा, हृदय या फेफड़े के रोगी बाहर कम समय बिताएँ।") : X("Air is fine for normal outdoor activity.", "सामान्य बाहरी गतिविधि के लिए हवा ठीक है।"))}</p>
+          ${disc("Based on modelled PM2.5. Local readings can differ.", "यह मॉडल किए गए PM2.5 पर आधारित है। स्थानीय माप अलग हो सकते हैं।")}</section>`;
+      }
+    }
+    return mq + heat + smog;
+  }
+
+  /* ---- 6. crop disease risk ---- */
+  const DIS = {
+    potato: ["Potato", "आलू", "Late blight", "लेट ब्लाइट", 10, 25, 10, 5, 90],
+    tomato: ["Tomato", "टमाटर", "Late and early blight", "झुलसा रोग", 10, 27, 10, 5, 90],
+    wheat: ["Wheat", "गेहूं", "Yellow (stripe) rust", "पीला रतुआ", 8, 18, 8, 4, 85],
+    rice: ["Rice", "धान", "Blast", "ब्लास्ट", 22, 29, 8, 4, 90],
+    grape: ["Grape", "अंगूर", "Downy mildew", "डाउनी मिल्ड्यू", 18, 26, 8, 4, 90],
+    mustard: ["Mustard", "सरसों", "Alternaria blight", "अल्टरनेरिया झुलसा", 12, 27, 8, 4, 90],
+    onion: ["Onion", "प्याज", "Purple blotch", "पर्पल ब्लॉच", 20, 30, 8, 4, 90]
+  };
+  function loadCrop() {
+    const p = state.place;
+    tload("crop", key(p), async () => jget(FC(p, "past_days=3&forecast_days=3&hourly=temperature_2m,relative_humidity_2m,precipitation")));
+  }
+  function cropBody() {
+    const o = dget("crop");
+    const sel = `<section class="card tl"><h2>${esc(X("Crop disease risk", "फसल रोग का जोखिम"))}</h2><div class="chip-row">${Object.keys(DIS).map((k) => `<button type="button" class="chip" data-tcrop="${k}"${TL.in.crop === k ? ' aria-current="true"' : ""}>${esc(X(DIS[k][0], DIS[k][1]))}</button>`).join("")}</div></section>`;
+    if (!o || o.status === "loading") return sel + loadingCard();
+    if (o.status === "error") return sel + errCard();
+    const c = DIS[TL.in.crop] || DIS.potato, h = o.data.hourly, days = {};
+    h.time.forEach((tt, i) => {
+      const d = tt.slice(0, 10), tmp = h.temperature_2m[i];
+      if (!days[d]) days[d] = { wet: 0, hot: 0 };
+      if (tmp != null && tmp >= c[4] && tmp <= c[5] && (h.relative_humidity_2m[i] >= c[8] || (h.precipitation[i] || 0) >= 0.1)) days[d].wet++;
+    });
+    const today = istDate(), ds = Object.keys(days).sort();
+    const rows = ds.map((d) => { const l = lvl(days[d].wet, c[6], c[7]); return { d, l, n: days[d].wet }; });
+    const fut = rows.filter((r) => r.d >= today), mx = Math.max(...fut.map((r) => r.l));
+    return sel + `<section class="card tl"><h2>${esc(X(c[2], c[3]))} <small>${esc(X(c[0], c[1]))}</small></h2><p class="tl-big">${esc(X("Next 3 days", "अगले 3 दिन"))}: ${pill(mx)}</p>
+      <div class="hc-row">${rows.map((r) => `<div class="hc${r.d < today ? " tl-past" : ""}"><span>${esc(nice(r.d).slice(0, 6))}</span><i class="tl-dot ${LV[r.l][2]}"></i><small>${r.n}h</small></div>`).join("")}</div>
+      <p>${esc(mx === 2 ? X("Conditions favour the disease. Scout fields now. Ask your local KVK or agriculture officer about a protective spray before rain, and avoid evening irrigation.", "मौसम रोग के अनुकूल है। अभी खेत देखें। बारिश से पहले सुरक्षात्मक छिड़काव के लिए अपने KVK या कृषि अधिकारी से पूछें, शाम को सिंचाई से बचें।") : mx === 1 ? X("Moderate risk. Check the lower leaves every day and improve drainage and air flow.", "मध्यम जोखिम। निचली पत्तियों की रोज़ जाँच करें, पानी निकासी और हवा का रास्ता ठीक रखें।") : X("Low risk. Keep routine scouting.", "कम जोखिम। नियमित निगरानी रखें।"))}</p>
+      ${disc("Number = hours per day with leaf-wetting weather in the disease's temperature range (past days are faded). This is a general guide; confirm with your local KVK before spraying anything.", "संख्या = उस दिन के वे घंटे जब रोग के तापमान दायरे में पत्ती गीली रहने लायक मौसम था (बीते दिन हल्के रंग में)। यह सामान्य मार्गदर्शन है; कोई भी छिड़काव करने से पहले अपने KVK से पुष्टि करें।")}</section>`;
+  }
+
+  /* ---- 7. kite ---- */
+  function loadKite() {
+    const p = state.place;
+    tload("kite", key(p), async () => jget(FC(p, "forecast_days=2&hourly=wind_speed_10m,wind_gusts_10m,precipitation_probability")));
+  }
+  function kiteScore(w, g, pr) {
+    let s = w >= 12 && w <= 25 ? 100 : w >= 8 && w < 12 ? 70 : w > 25 && w <= 32 ? 60 : w >= 5 && w < 8 ? 35 : w > 32 ? 10 : 15;
+    if (g - w > 15) s -= 20;
+    if (pr >= 40) s -= 40;
+    return Math.max(0, s);
+  }
+  function kiteBody() {
+    const o = dget("kite");
+    if (!o || o.status === "loading") return loadingCard();
+    if (o.status === "error") return errCard();
+    const h = o.data.hourly, d = addD(istDate(), TL.in.kday), hs = [];
+    for (let hr = 7; hr <= 18; hr++) { const ix = h.time.indexOf(d + "T" + String(hr).padStart(2, "0") + ":00"); if (ix >= 0) hs.push({ hr, w: h.wind_speed_10m[ix], g: h.wind_gusts_10m[ix], s: kiteScore(h.wind_speed_10m[ix], h.wind_gusts_10m[ix], h.precipitation_probability[ix] || 0) }); }
+    const best = hs.slice().sort((a, b) => b.s - a.s)[0], avg = hs.length ? Math.round(hs.reduce((a, b) => a + b.s, 0) / hs.length) : 0;
+    const L = (s) => (s >= 70 ? 0 : s >= 40 ? 1 : 2);
+    const cls = (s) => ["tl-ok", "tl-mid", "tl-bad"][L(s)];
+    return `<section class="card tl"><h2>${esc(X("Kite-flying index", "पतंग उड़ाने का इंडेक्स"))}</h2>
+      <div class="chip-row"><button type="button" class="chip" data-tkday="0"${TL.in.kday === 0 ? ' aria-current="true"' : ""}>${esc(t("today"))}</button><button type="button" class="chip" data-tkday="1"${TL.in.kday === 1 ? ' aria-current="true"' : ""}>${esc(t("tomorrow"))}</button></div>
+      <p class="tl-big">${avg}/100 <span class="tl-pill ${cls(avg)}">${esc(avg >= 70 ? X("Great", "बढ़िया") : avg >= 40 ? X("Okay", "ठीक") : X("Poor", "कमज़ोर"))}</span></p>
+      <div class="hc-row">${hs.map((x) => `<div class="hc"><span>${esc(hour12(x.hr))}</span><i class="tl-dot ${cls(x.s)}"></i><small>${Math.round(x.w)} km/h</small></div>`).join("")}</div>
+      <p>${esc(best && best.s >= 40 ? X(`Best time: around ${hour12(best.hr)} (wind ${Math.round(best.w)} km/h).`, `सबसे अच्छा समय: ${hour12(best.hr)} के आसपास (हवा ${Math.round(best.w)} किमी/घं)।`) : X("Winds are too weak or too strong for good flying.", "हवा पतंग के लिए बहुत कमज़ोर या बहुत तेज़ है।"))}</p>
+      <p class="note">${esc(X("Safety: never use glass-coated or metal manja, stay away from power lines and roof edges, and keep children and bikers safe from loose strings.", "सुरक्षा: काँच या धातु वाला माँझा कभी न इस्तेमाल करें, बिजली की तारों और छत के किनारों से दूर रहें, ढीली डोर से बच्चों और बाइक सवारों को बचाएँ।"))}</p></section>`;
+  }
+
+  /* ---- 8. predict tomorrow game ---- */
+  function loadGame() {
+    const p = state.place;
+    tload("game", key(p), async () => {
+      const j = await jget(FC(p, "past_days=7&forecast_days=1&daily=temperature_2m_max,precipitation_sum"));
+      return j.daily;
+    });
+  }
+  const scoreOf = (pr, a) => { const e = Math.abs(pr.tmax - a.tmax); return (e <= 1 ? 10 : e <= 2 ? 7 : e <= 3 ? 4 : 0) + ((a.rain >= 1) === pr.rain ? 5 : 0); };
+  function gameBody() {
+    const o = dget("game"), preds = store.get("preds", []), today = istDate(), tom = addD(today, 1);
+    if (o && o.status === "ready") {
+      let ch = false;
+      preds.forEach((p) => { if (!p.res && p.key === key(state.place) && p.date < today) { const i = o.data.time.indexOf(p.date); if (i >= 0) { p.res = { tmax: o.data.temperature_2m_max[i], rain: o.data.precipitation_sum[i] || 0 }; p.pts = scoreOf(p, p.res); ch = true; } } });
+      if (ch) store.set("preds", preds);
+    }
+    if (TL.in.guess == null) { const f = state.w.daily.temperature_2m_max[1]; TL.in.guess = Math.round(f != null ? f : 30); }
+    const mine = preds.find((p) => p.date === tom && p.key === key(state.place));
+    const done = preds.filter((p) => p.res).sort((a, b) => (a.date < b.date ? 1 : -1));
+    let streak = 0; for (const p of done) { if (p.pts >= 4) streak++; else break; }
+    const total = done.reduce((s, p) => s + p.pts, 0);
+    return `<section class="card tl"><h2>${esc(X("Predict tomorrow", "कल का अनुमान लगाइए"))}</h2>
+      <p class="tl-big">${esc(placeName(state.place))} · ${esc(nice(tom))}</p>
+      ${mine ? `<p>${esc(X(`Your guess: ${mine.tmax}°C, ${mine.rain ? "rain" : "no rain"}. Come back after tomorrow to see your score.`, `आपका अनुमान: ${mine.tmax}°C, ${mine.rain ? "बारिश" : "बारिश नहीं"}। कल के बाद नतीजा देखने आइए।`))}</p>` :
+        `<p>${esc(X("Highest temperature (°C)", "अधिकतम तापमान (°C)"))}</p>
+         <div class="tl-step"><button type="button" class="btn" data-tact="g-" aria-label="−">−</button><b>${TL.in.guess}°</b><button type="button" class="btn" data-tact="g+" aria-label="+">+</button></div>
+         <button type="button" class="chip tl-rainbtn" data-tact="g-rain" aria-pressed="${TL.in.rain}">☔ ${esc(TL.in.rain ? X("Yes, it will rain (1 mm or more)", "हाँ, बारिश होगी (1 मिमी या ज़्यादा)") : X("No rain", "बारिश नहीं"))}</button>
+         <button type="button" class="btn" data-tact="g-save">${esc(X("Lock my guess", "अनुमान पक्का करें"))}</button>`}
+      <p class="tl-st">${esc(X(`Points: ${total} · Streak: ${streak}`, `अंक: ${total} · लगातार: ${streak}`))}</p>
+      ${done.slice(0, 5).map((p) => `<article class="tl-row"><div class="tl-rh"><strong>${esc(nice(p.date))} · ${esc(p.name || "")}</strong><span>+${p.pts}</span></div><p class="tl-st">${esc(X("You", "आप"))}: ${p.tmax}° ${p.rain ? "☔" : "☀"} · ${esc(X("Actual", "असल"))}: ${Math.round(p.res.tmax)}° ${p.res.rain >= 1 ? "☔" : "☀"}</p></article>`).join("")}
+      ${disc("Scoring: within 1° = 10, 2° = 7, 3° = 4, plus 5 for getting rain right. Results use Open-Meteo's recorded weather and are saved on this phone only.", "अंक: 1° के अंदर = 10, 2° = 7, 3° = 4, और बारिश सही बताने पर +5। नतीजे Open-Meteo के दर्ज मौसम से आते हैं और सिर्फ इसी फ़ोन में सेव होते हैं।")}</section>`;
+  }
+
+  /* ---- tab ---- */
+  function toolsHtml() {
+    const m = TL.mode;
+    const chips = `<div class="chip-row" id="t-modes">${TMODES.map((x) => `<button type="button" class="chip" data-tmode="${x[0]}"${x[0] === m ? ' aria-current="true"' : ""}>${esc(X(x[1], x[2]))}</button>`).join("")}</div>`;
+    const body = m === "hour" ? hourBody() : m === "train" ? trainBody() : m === "fest" ? festBody() : m === "wed" ? wedBody() : m === "health" ? healthBody() : m === "crop" ? cropBody() : m === "kite" ? kiteBody() : gameBody();
+    return `${staleBanner()}<h2 class="plan-h">${esc(t("viewTools"))}</h2>${chips}<div class="stack">${body}</div>`;
+  }
+  function toolsEnsure() {
+    if (!state.place || state.status !== "ready") return;
+    const m = TL.mode;
+    if (m === "hour") loadHour();
+    else if (m === "fest" || m === "wed") loadHist();
+    else if (m === "health") loadHealth();
+    else if (m === "crop") loadCrop();
+    else if (m === "kite") loadKite();
+    else if (m === "game") loadGame();
+  }
+  $("view").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || state.view !== "tools") return;
+    const D = b.dataset;
+    if (D.tmode) { TL.mode = D.tmode; store.set("toolMode", TL.mode); render(); toolsEnsure(); return; }
+    if (D.tcrop) { TL.in.crop = D.tcrop; store.set("toolCrop", D.tcrop); render(); return; }
+    if (D.tkday != null) { TL.in.kday = +D.tkday; render(); return; }
+    const a = D.tact;
+    if (!a) return;
+    if (a === "retry") { delete TL.d[TL.mode]; if (TL.mode === "fest" || TL.mode === "wed") delete TL.d.hist; render(); toolsEnsure(); }
+    else if (a === "train-go") {
+      TL.in.from = $("t-from").value.trim(); TL.in.to = $("t-to").value.trim(); TL.in.dep = $("t-dep").value || "20:00";
+      TL.in.dayOff = +$("t-day").value; TL.in.spd = +$("t-spd").value || 55;
+      if (!TL.in.from || !TL.in.to) return;
+      delete TL.d.train; loadTrain(); render();
+    } else if (a === "g-") { TL.in.guess--; render(); }
+    else if (a === "g+") { TL.in.guess++; render(); }
+    else if (a === "g-rain") { TL.in.rain = !TL.in.rain; render(); }
+    else if (a === "g-save") {
+      const preds = store.get("preds", []), tom = addD(istDate(), 1), k = key(state.place);
+      const rest = preds.filter((p) => !(p.date === tom && p.key === k));
+      rest.push({ date: tom, key: k, name: placeName(state.place), tmax: TL.in.guess, rain: TL.in.rain });
+      store.set("preds", rest.slice(-40)); render();
+    }
+  });
+  $("view").addEventListener("change", (e) => {
+    const el = e.target;
+    if (state.view === "tools" && el.dataset && el.dataset.tin === "date") { TL.in.date = el.value; render(); }
+  });
 
   /* ---------- start ---------- */
   applyLang();
