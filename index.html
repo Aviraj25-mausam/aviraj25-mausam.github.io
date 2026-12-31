@@ -1738,6 +1738,7 @@ footer a { color: var(--accent-text); }
         <div class="tile"><p class="tile-label">${esc(t("pressure"))}</p><p class="tile-value">${Math.round(c.pressure_msl)}<small>hPa</small></p></div>
         <div class="tile"><p class="tile-label">${esc(t("cloud"))}</p><p class="tile-value">${Math.round(c.cloud_cover ?? 0)}<small>%</small></p></div>
         <div class="tile wide"><div class="sun-times"><div><p class="tile-label">${esc(t("rise"))}</p><p class="tile-value">${esc(clock(d.sunrise[0]))}</p></div><div><p class="tile-label">${esc(t("set"))}</p><p class="tile-value">${esc(clock(d.sunset[0]))}</p></div></div>${sunArc(w)}<p class="tile-sub golden">${esc(goldenHourText(d))}</p></div>
+        ${moonTile(d.time[0])}
       </div>`;
 
     const cur = c.time.slice(0, 13) + ":00";
@@ -3238,6 +3239,11 @@ footer a { color: var(--accent-text); }
 
   /* ---------- Plan tab ---------- */
   const MOON = ["moon.0", "moon.1", "moon.2", "moon.3", "moon.4", "moon.5", "moon.6", "moon.7"];
+  function moonTile(date) {
+    const mi = moonInfo(date), mt = moonTimes(date, state.place.lat, state.place.lon), f = (m) => (m == null ? "—" : fmtHM(m));
+    const em = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"][mi.idx];
+    return `<div class="tile wide"><div class="sun-times"><div><p class="tile-label">${esc(t("moonrise"))}</p><p class="tile-value">${esc(f(mt.rise))}</p></div><div><p class="tile-label">${esc(t("moonset"))}</p><p class="tile-value">${esc(f(mt.set))}</p></div><div><p class="tile-label">${em} ${esc(t("moonLit", { p: mi.pct }))}</p></div></div></div>`;
+  }
   function moonInfo(dateStr) {
     const [y, m, d] = dateStr.split("-").map(Number);
     const jd = Date.UTC(y, m - 1, d, 12) / 86400000 + 2440587.5;
